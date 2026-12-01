@@ -4,12 +4,11 @@
 
 
 # Partida funcional
-![](images/juego.png)
+![](images/juego2.png)
 # Partida funcional por nc
-![](images/juego_nc.png)
-# Abandonar partida
-![](images/adios.png)
+![](images/juego_nc2.png)
 # Ctrl + C
-![](images/ctrl_c.png)
-# Error de input
-![](images/error.png)
+![](images/ctrl_c2.png)
+# Error de input y Abandonar partida
+![](images/error_y_adios.png)
+
