@@ -12,6 +12,10 @@ public class Cliente {
     public static final String HOST = "localhost";
     public static final int PUERTO_SERVIDOR = 5555;
 
+    public static final String RESET = "\u001B[0m";
+    public static final String RED = "\u001B[31m";
+    public static final String GREEN = "\u001B[32m";
+
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -28,19 +32,61 @@ public class Cliente {
 
             System.out.println("Conectado al servidor TCP.");
 
+            // Identificación obligatoria
+            System.out.print("Introduce tu nombre: ");
+            String nombre = scanner.nextLine().trim();
+
+            salida.println("HOLA " + nombre);
+
+            String respuesta = entrada.readLine();
+
+            System.out.println("Servidor: " + respuesta);
+
+            if (!respuesta.startsWith("OK Hola")) {
+
+                System.out.println("No se pudo identificar al jugador.");
+                return;
+            }
+
             boolean continuar = true;
 
             while (continuar) {
 
-                System.out.print("Adivina el numero del 1 al 100: ");
+                System.out.println();
+                System.out.println("1. Adivinar número");
+                System.out.println("2. Consultar récord");
+                System.out.println("3. Salir");
 
-                String mensaje = scanner.nextLine().trim();
+                System.out.print("Selecciona una opción: ");
+
+                String opcion = scanner.nextLine().trim();
+
+                String mensaje;
+
+                if (opcion.equals("1")) {
+
+                    System.out.print("Adivina el numero del 1 al 100: ");
+                    mensaje = scanner.nextLine().trim();
+
+                } else if (opcion.equals("2")) {
+
+                    mensaje = "RECORD";
+
+                } else if (opcion.equals("3")) {
+
+                    mensaje = "ADIOS";
+
+                } else {
+
+                    mensaje = opcion;
+                }
 
                 salida.println(mensaje);
 
-                String respuesta = entrada.readLine();
+                respuesta = entrada.readLine();
 
                 if (respuesta == null) {
+
                     System.out.println("El servidor ha cerrado la conexión.");
                     break;
                 }
@@ -59,7 +105,8 @@ public class Cliente {
 
         } catch (IOException e) {
 
-            System.err.println("Error de conexión: " + e.getMessage());
+            System.err.println(RED + "Error de conexión: "
+                    + e.getMessage() + RESET);
         }
     }
 }
